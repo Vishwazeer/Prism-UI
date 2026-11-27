@@ -44,7 +44,11 @@ function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
     return () => ctx.channel.off('globalsUpdated', onGlobals);
   }, [ctx.channel]);
   applyTheme(theme);
-  return <DocsContainer {...props} theme={theme === 'light' ? prismLight : prismDark} />;
+  return (
+    <ToastProvider>
+      <DocsContainer {...props} theme={theme === 'light' ? prismLight : prismDark} />
+    </ToastProvider>
+  );
 }
 
 const preview: Preview = {
