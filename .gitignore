@@ -1,0 +1,13 @@
+node_modules
+dist
+storybook-static
+coverage
+.turbo
+.vercel
+*.log
+.DS_Store
+test-results
+playwright-report
+.env
+.env.*
+!.env.example

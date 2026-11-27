@@ -1,0 +1,32 @@
+<title>Prism UI | Design system</title>
+<meta name="description" content="Prism UI: one set of bricks for every screen in the family. Accessible React components on Radix, driven by design tokens." />
+<meta name="theme-color" content="#0B0D10" />
+<meta property="og:title" content="Prism UI: design system" />
+<meta property="og:description" content="One set of bricks. Every screen in the family. React, TypeScript, Radix, tokens, tested with Vitest and axe." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./og.svg" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="preload" href="./fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+  @font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url('./fonts/inter/inter-latin-wght-normal.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  /* Quieter sidebar: mono group roots, tighter rows. */
+  .sidebar-subheading {
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-weight: 400 !important;
+  }
+</style>

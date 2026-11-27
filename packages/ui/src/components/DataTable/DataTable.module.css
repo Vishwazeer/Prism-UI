@@ -1,0 +1,147 @@
+.frame {
+  --row-h: 44px;
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  font-family: var(--font-sans);
+}
+
+.frame:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.compact {
+  --row-h: 32px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text);
+  font-size: var(--text-base);
+  table-layout: auto;
+}
+
+.caption {
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 calc(var(--space-1) * -1);
+  padding: 2px var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--text);
+}
+
+.sortButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sortButton svg {
+  color: var(--text-faint);
+}
+
+.sorted {
+  color: var(--text);
+}
+
+.sorted svg {
+  color: var(--accent);
+}
+
+.td {
+  height: var(--row-h);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tr:last-child .td {
+  border-bottom: 0;
+}
+
+.tr {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.tr:hover {
+  background: var(--surface-hover);
+}
+
+.tr[data-selected] {
+  background: var(--accent-soft);
+}
+
+.select {
+  width: 44px;
+  padding-right: 0;
+}
+
+.end {
+  text-align: right;
+}
+
+.end .sortButton {
+  flex-direction: row-reverse;
+}
+
+.center {
+  text-align: center;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyCell {
+  padding: 0;
+}

@@ -1,0 +1,52 @@
+/* Storybook chrome inside the preview iframe, mapped onto Prism tokens so docs pages follow the theme toolbar. */
+body {
+  background: var(--bg);
+}
+
+.sb-show-main.sb-main-centered #storybook-root {
+  padding: var(--space-8);
+}
+
+.sbdocs.sbdocs-wrapper {
+  background: var(--bg);
+  padding: var(--space-8) var(--space-8) var(--space-16);
+  transition: background var(--dur) var(--ease);
+}
+
+.sbdocs.sbdocs-content {
+  max-width: 1120px;
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3 {
+  font-family: var(--font-sans) !important;
+  color: var(--text) !important;
+  letter-spacing: -0.015em;
+}
+
+.sbdocs h2 {
+  border-bottom-color: var(--border) !important;
+  font-size: var(--text-xl) !important;
+  font-weight: var(--weight-semibold) !important;
+}
+
+.sbdocs p,
+.sbdocs li {
+  color: var(--text-muted);
+}
+
+.sbdocs .docs-story {
+  background: var(--bg);
+}
+
+.sbdocs .docs-story > div:first-child {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sbdocs code {
+  font-family: var(--font-mono) !important;
+}
