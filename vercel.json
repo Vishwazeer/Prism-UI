@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm turbo run build --filter=docs...",
-  "outputDirectory": "apps/docs/storybook-static"
+  "buildCommand": "pnpm turbo run build --filter=docs... && rm -rf storybook-static && cp -r apps/docs/storybook-static storybook-static",
+  "outputDirectory": "storybook-static"
 }
