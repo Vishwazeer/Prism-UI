@@ -21,10 +21,13 @@
 .pill {
   align-self: flex-start;
   gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-sunken);
+  padding: 3px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-highlight);
 }
 
 .trigger {
@@ -40,11 +43,19 @@
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease);
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .trigger:hover {
   color: var(--text);
+}
+
+.trigger:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .trigger:focus-visible {
@@ -85,14 +96,14 @@
 .pill .trigger {
   height: 28px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
 }
 
 .pill .trigger[data-state='active'] {
   background: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--glass-highlight), var(--shadow-1);
 }
 
 .count {
@@ -121,4 +132,14 @@
   outline: none;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .line .trigger::after {
+    transition: none;
+  }
+  .trigger:active:not(:disabled) {
+    transform: none;
+  }
 }

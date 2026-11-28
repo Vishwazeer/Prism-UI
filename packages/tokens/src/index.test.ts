@@ -6,16 +6,20 @@ describe('tokens', () => {
     expect(Object.keys(themes.light).sort()).toEqual(Object.keys(themes.dark).sort());
   });
 
-  it('keeps the family accent', () => {
-    expect(themes.dark.accent).toBe('#2DD4BF');
-    expect(themes.light.accent).toBe('#0D9488');
+  it('uses Apple-inspired dark and light accents', () => {
+    expect(themes.dark.accent).toBe('#2997FF');
+    expect(themes.light.accent).toBe('#0071E3');
   });
 
-  it('emits theme selectors and the 4px scale', () => {
+  it('emits theme selectors, liquid glass tokens, and the 4px scale', () => {
     const css = toCSS();
     expect(css).toContain('[data-theme="light"]');
     expect(css).toContain('--space-4: 16px;');
     expect(css).toContain('--radius: 8px;');
+    expect(css).toContain('--glass-bg:');
+    expect(css).toContain('--glass-border:');
+    expect(css).toContain('--glass-highlight:');
+    expect(css).toContain('--glass-shadow:');
     expect(css).toContain('prefers-reduced-motion');
   });
 

@@ -1,6 +1,10 @@
 /* Storybook chrome inside the preview iframe, mapped onto Prism tokens so docs pages follow the theme toolbar. */
 body {
   background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .sb-show-main.sb-main-centered #storybook-root {
@@ -10,7 +14,7 @@ body {
 .sbdocs.sbdocs-wrapper {
   background: var(--bg);
   padding: var(--space-8) var(--space-8) var(--space-16);
-  transition: background var(--dur) var(--ease);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .sbdocs.sbdocs-content {
@@ -22,7 +26,7 @@ body {
 .sbdocs h3 {
   font-family: var(--font-sans) !important;
   color: var(--text) !important;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .sbdocs h2 {
@@ -37,7 +41,12 @@ body {
 }
 
 .sbdocs .docs-story {
-  background: var(--bg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
 
 .sbdocs .docs-story > div:first-child {

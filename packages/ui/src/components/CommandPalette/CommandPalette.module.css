@@ -3,6 +3,8 @@
   inset: 0;
   z-index: var(--z-overlay);
   background: var(--overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   animation: fade var(--dur-fast) var(--ease);
 }
 
@@ -17,10 +19,12 @@
   width: calc(100vw - var(--space-8));
   max-width: 600px;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  background: var(--bg-raised);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-shadow);
   color: var(--text);
   font-family: var(--font-sans);
   transform: translateX(-50%);
@@ -37,7 +41,7 @@
   gap: var(--space-3);
   height: 52px;
   padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--glass-border);
 }
 
 .searchIcon {
@@ -85,12 +89,20 @@
   color: var(--text-muted);
   font-size: var(--text-base);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .option[aria-selected='true'] {
-  background: var(--surface-hover);
+  background: color-mix(in srgb, var(--surface-hover) 72%, transparent);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--accent);
+  box-shadow: var(--glass-highlight), inset 2px 0 0 var(--accent);
+}
+
+.option:active:not([aria-disabled='true']) {
+  transform: scale(0.97);
 }
 
 .option[aria-disabled='true'] {
@@ -138,8 +150,8 @@
   gap: var(--space-4);
   height: 36px;
   padding: 0 var(--space-4);
-  border-top: 1px solid var(--border);
-  background: var(--bg-sunken);
+  border-top: 1px solid var(--glass-border);
+  background: color-mix(in srgb, var(--bg-sunken) 65%, transparent);
   color: var(--text-faint);
   font-size: var(--text-xs);
 }
@@ -182,4 +194,17 @@
 /* The surrounding box carries the focus style. */
 .input:focus-visible {
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .content {
+    animation: none;
+  }
+  .option {
+    transition: none;
+  }
+  .option:active:not([aria-disabled='true']) {
+    transform: none;
+  }
 }

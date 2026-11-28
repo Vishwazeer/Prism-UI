@@ -291,7 +291,7 @@ const principles = [
   {
     tag: '03 / SIGNAL',
     title: 'Quiet until it matters',
-    body: 'Hairlines, a dark ground and one teal accent. Colour is spent on state: failed is red, running is blue, and nothing else competes with them.',
+    body: 'Hairlines, translucent glass layers and one system blue accent. Colour is spent on state: failed is red, running is cyan, and nothing else competes with them.',
     demo: (
       <div className={styles.bentoDemo}>
         <Badge tone="success" dot>Healthy</Badge>
@@ -371,7 +371,7 @@ export function App() {
 }`;
 
 export function Landing() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [copiedInstall, setCopiedInstall] = useState(false);
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [activeGroup, setActiveGroup] = useState<string>('All');
@@ -562,8 +562,8 @@ export function Landing() {
               no re-render.
             </p>
             <p>
-              Fonts are left to the app: load Inter and JetBrains Mono with <code>@fontsource</code> or{' '}
-              <code>next/font</code>. The stylesheet is marked as a side effect, and every component carries{' '}
+              Fonts follow the system SF Pro / sans-serif stack for interface text and JetBrains Mono for code and
+              telemetry. The stylesheet is marked as a side effect, and every component carries{' '}
               <code>"use client"</code> so it drops into a Next.js App Router tree.
             </p>
           </div>

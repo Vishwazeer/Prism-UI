@@ -23,10 +23,12 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--bg-raised);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-shadow);
   color: var(--text);
   font-family: var(--font-sans);
 }
@@ -99,18 +101,26 @@
   flex-shrink: 0;
   height: 28px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-highlight);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .action:hover {
   background: var(--surface-hover);
+}
+
+.action:active {
+  transform: scale(0.97);
 }
 
 .action:focus-visible,
@@ -128,15 +138,23 @@
   height: 24px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-faint);
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .close:hover {
   color: var(--text);
   background: var(--surface-hover);
+}
+
+.close:active {
+  transform: scale(0.97);
 }
 
 @keyframes in {
@@ -150,5 +168,21 @@
   to {
     opacity: 0;
     transform: translateX(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast[data-state='open'],
+  .toast[data-state='closed'],
+  .toast[data-swipe='end'] {
+    animation: none;
+  }
+  .action,
+  .close {
+    transition: none;
+  }
+  .action:active,
+  .close:active {
+    transform: none;
   }
 }

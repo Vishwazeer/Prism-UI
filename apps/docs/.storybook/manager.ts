@@ -2,7 +2,7 @@ import { addons } from '@storybook/manager-api';
 import { prismDark, prismLight } from './prismTheme';
 
 addons.setConfig({
-  theme: prismDark,
+  theme: prismLight,
   sidebar: { showRoots: true },
   toolbar: { zoom: { hidden: true }, eject: { hidden: true } },
 });

@@ -7,7 +7,7 @@
   height: 20px;
   padding: 0 var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
@@ -15,15 +15,19 @@
   white-space: nowrap;
   color: var(--badge-fg);
   background: var(--badge-bg);
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
 }
 
 .outline {
   background: transparent;
-  border-color: var(--border-strong);
+  border-color: var(--glass-border);
 }
 
 .soft.neutral {
-  border-color: var(--border);
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
 }
 
 .accent {

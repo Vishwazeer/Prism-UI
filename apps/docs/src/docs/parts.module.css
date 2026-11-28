@@ -5,18 +5,22 @@
 
 .code {
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-sunken);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-shadow);
 }
 
 .codeBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 36px;
+  height: 38px;
   padding: 0 var(--space-1) 0 var(--space-4);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--glass-border);
+  background: color-mix(in srgb, var(--bg-sunken) 45%, transparent);
   color: var(--text-faint);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
@@ -55,4 +59,10 @@
 .docLink:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docLink {
+    transition: none;
+  }
 }

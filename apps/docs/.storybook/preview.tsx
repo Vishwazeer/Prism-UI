@@ -19,7 +19,7 @@ const applyTheme = (theme: ThemeName) => {
 
 /** Sets [data-theme] on <html> from the toolbar, exactly as a consuming app would. */
 const withTheme: Decorator = (Story, ctx) => {
-  const theme = (ctx.globals.theme as ThemeName) ?? 'dark';
+  const theme = (ctx.globals.theme as ThemeName) ?? 'light';
   useEffect(() => applyTheme(theme), [theme]);
   applyTheme(theme);
   return (
@@ -35,7 +35,7 @@ function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
     channel: { on: (e: string, fn: (p: { globals: { theme?: ThemeName } }) => void) => void; off: (e: string, fn: unknown) => void };
     store?: { userGlobals?: { globals?: { theme?: ThemeName } } };
   };
-  const [theme, setTheme] = useState<ThemeName>(ctx.store?.userGlobals?.globals?.theme ?? 'dark');
+  const [theme, setTheme] = useState<ThemeName>(ctx.store?.userGlobals?.globals?.theme ?? 'light');
   useEffect(() => {
     const onGlobals = ({ globals }: { globals: { theme?: ThemeName } }) => {
       if (globals.theme) setTheme(globals.theme);
@@ -66,7 +66,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'dark' },
+  initialGlobals: { theme: 'light' },
   decorators: [withTheme],
   tags: ['autodocs'],
   parameters: {

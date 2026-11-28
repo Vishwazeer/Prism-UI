@@ -16,8 +16,13 @@ const groups: { title: string; note: string; roles: (keyof ThemeColors)[] }[] = 
   },
   {
     title: 'Accent',
-    note: 'Teal is the family accent: the primary action, focus rings, the selected state.',
+    note: 'System blue is the family accent: the primary action, focus rings, the selected state.',
     roles: ['accent', 'accent-strong', 'accent-soft', 'on-accent'],
+  },
+  {
+    title: 'Liquid Glass',
+    note: 'Translucent surface, hairline border, specular top-edge highlight and ambient depth for floating controls.',
+    roles: ['glass-bg', 'glass-border', 'glass-highlight', 'glass-shadow'],
   },
   {
     title: 'Status',
@@ -37,9 +42,16 @@ function Swatch({ role }: { role: keyof ThemeColors }) {
       /* ignore */
     }
   };
+  const isShadowToken = role === 'glass-highlight' || role === 'glass-shadow';
   return (
     <button type="button" className={styles.swatch} onClick={copy} title={`Copy var(--${role})`}>
-      <span className={styles.chip} style={{ background: `var(--${role})` }}>
+      <span
+        className={styles.chip}
+        style={{
+          background: isShadowToken ? 'var(--glass-bg)' : `var(--${role})`,
+          boxShadow: isShadowToken ? `var(--${role})` : undefined,
+        }}
+      >
         {copied && <span className={styles.copied}>Copied</span>}
       </span>
       <code className={styles.name}>--{role}</code>
@@ -118,7 +130,7 @@ export function TokensPage() {
       <section className={styles.section}>
         <h2 className={styles.h2}>Type</h2>
         <p className={styles.note}>
-          Inter for interface text, JetBrains Mono for numbers, ids, labels and code. Dense screens set body copy at 14px.
+          SF Pro / system sans for interface text, JetBrains Mono for numbers, ids, labels and code. Dense screens set body copy at 14px.
         </p>
         <div className={styles.typeList}>
           {Object.entries(fontSize)

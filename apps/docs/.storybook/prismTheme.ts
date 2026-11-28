@@ -11,19 +11,19 @@ export const markSvg = (stroke: string, accent: string) =>
   `</svg>`;
 
 const brandTitle = (stroke: string, accent: string, muted: string) =>
-  `<span style="display:inline-flex;align-items:center;gap:10px;font-family:Inter,ui-sans-serif,system-ui,sans-serif">` +
+  `<span style="display:inline-flex;align-items:center;gap:10px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',ui-sans-serif,system-ui,sans-serif">` +
   markSvg(stroke, accent) +
-  `<span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Prism UI</span>` +
+  `<span style="font-size:15px;font-weight:600;letter-spacing:-0.015em">Prism UI</span>` +
   `<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:${muted};font-weight:400">v0.1</span>` +
   `</span>`;
 
 const shared = {
-  fontBase: '"Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif',
+  fontBase: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", ui-sans-serif, system-ui, sans-serif',
   fontCode: '"JetBrains Mono", ui-monospace, monospace',
   brandUrl: 'https://github.com/Vishwazeer/prism-ui',
   brandTarget: '_blank',
-  appBorderRadius: 8,
-  inputBorderRadius: 8,
+  appBorderRadius: 12,
+  inputBorderRadius: 10,
 };
 
 const d = tokens.dark;
