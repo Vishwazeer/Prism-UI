@@ -4,7 +4,7 @@
 
 The design system behind Sentinel, Pulse, Atlas and Rewind: accessible React 19 components on Radix primitives, styled only through design tokens.
 
-- Live: https://prism-ui-vishwajeet.vercel.app (placeholder)
+- Live: https://prismui-k2lkfs6q2-vishwazeer.vercel.app
 - Code: https://github.com/Vishwazeer/prism-ui
 
 ## Features
